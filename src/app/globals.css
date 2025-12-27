@@ -1,0 +1,237 @@
+@import "tailwindcss";
+
+:root {
+  --navy: #1e3a5f;
+  --navy-dark: #152a45;
+  --navy-light: #2d4a6f;
+  --gold: #ffc857;
+  --gold-dark: #e6b34e;
+  --gold-light: #ffd77a;
+  --background: #f8fafc;
+  --foreground: #1e3a5f;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-navy: var(--navy);
+  --color-navy-dark: var(--navy-dark);
+  --color-navy-light: var(--navy-light);
+  --color-gold: var(--gold);
+  --color-gold-dark: var(--gold-dark);
+  --color-gold-light: var(--gold-light);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Custom styles */
+.btn-primary {
+  background: var(--gold);
+  color: var(--navy-dark);
+  font-weight: 700;
+  padding: 1rem 2rem;
+  border-radius: 9999px;
+  transition: all 0.2s;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary:hover {
+  background: var(--gold-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px -2px rgba(0, 0, 0, 0.15);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background: var(--navy);
+  color: white;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  transition: all 0.2s;
+}
+
+.btn-secondary:hover {
+  background: var(--navy-light);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid var(--navy);
+  color: var(--navy);
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  transition: all 0.2s;
+}
+
+.btn-outline:hover {
+  background: var(--navy);
+  color: white;
+}
+
+.btn-success {
+  background: #22c55e;
+  color: white;
+  font-weight: 700;
+  padding: 1rem 2rem;
+  border-radius: 1rem;
+  transition: all 0.2s;
+  box-shadow: 0 4px 6px -1px rgba(34, 197, 94, 0.3);
+}
+
+.btn-success:hover {
+  background: #16a34a;
+}
+
+.btn-skip {
+  background: #ef4444;
+  color: white;
+  font-weight: 700;
+  padding: 1rem 2rem;
+  border-radius: 1rem;
+  transition: all 0.2s;
+  box-shadow: 0 4px 6px -1px rgba(239, 68, 68, 0.3);
+}
+
+.btn-skip:hover {
+  background: #dc2626;
+}
+
+.btn-skip:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.card {
+  background: white;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+}
+
+.input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  transition: border-color 0.2s;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+.game-code {
+  font-family: monospace;
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: 0.5rem;
+  color: var(--navy);
+  background: var(--gold-light);
+  padding: 1rem 2rem;
+  border-radius: 1rem;
+}
+
+.name-display {
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--navy);
+  text-align: center;
+  padding: 2rem;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  border-radius: 1rem;
+  box-shadow: 0 10px 25px -5px rgba(255, 200, 87, 0.4);
+  animation: pulse-glow 2s infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 10px 25px -5px rgba(255, 200, 87, 0.4);
+  }
+  50% {
+    box-shadow: 0 10px 35px -5px rgba(255, 200, 87, 0.6);
+  }
+}
+
+.score-display {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.team-a {
+  color: var(--navy);
+  background: linear-gradient(135deg, #60a5fa, #3b82f6);
+}
+
+.team-b {
+  color: white;
+  background: linear-gradient(135deg, #f87171, #ef4444);
+}
+
+.timer {
+  font-size: 4rem;
+  font-weight: 800;
+  font-family: monospace;
+}
+
+.timer.warning {
+  color: #f59e0b;
+  animation: pulse 0.5s infinite;
+}
+
+.timer.danger {
+  color: #ef4444;
+  animation: pulse 0.3s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.confetti {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 100;
+}
+
+/* Fun animations */
+@keyframes bounce-in {
+  0% { transform: scale(0); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.bounce-in {
+  animation: bounce-in 0.5s ease-out;
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slide-up {
+  animation: slide-up 0.3s ease-out;
+}
